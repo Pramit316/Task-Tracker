@@ -12,12 +12,18 @@
           <div class="fields">
             <label for="taskName">Task</label>
             <input id="taskName" type="text" formControlName="taskName" />
+            @if(taskFormGroup.get('taskName')?.invalid && taskFormGroup.get('taskName')?.touched){
+              <small class="error-text">You must enter the name!</small>
+            }
 
             <label for="taskDescription">Description</label>
             <input id="taskDescription" type="text" formControlName="taskDescription" />
+            @if(taskFormGroup.get('taskDescription')?.invalid && taskFormGroup.get('taskDescription')?.touched){
+              <small class="error-text">You must enter the description!</small>
+            }
 
             <div class="form-actions">
-              <button class="submit-btn" type="submit">Submit</button>
+              <button class="submit-btn" type="submit" [disabled]="taskFormGroup.invalid">Submit</button>
               <button class="cancel-btn" type="button" (click)="taskFormGroup.reset(); toggleTask()">Cancel</button>
             </div>
           </div>
