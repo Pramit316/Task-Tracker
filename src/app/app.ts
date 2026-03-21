@@ -24,6 +24,7 @@ export class App implements OnInit {
   protected readonly title = signal('task-tracker');
 
   isPressed = false;
+  editIsPressed = false;
   tasks: Task[] = [];
   private readonly storageKey = 'tasks';
 
@@ -35,6 +36,7 @@ export class App implements OnInit {
     taskName: new FormControl('', { validators: Validators.required, nonNullable: true }),
     taskDescription: new FormControl('', { validators: Validators.required, nonNullable: true }),
   });
+  private oldTask: any;
 
   protected toggleTask() {
     this.isPressed = !this.isPressed;
@@ -65,5 +67,26 @@ export class App implements OnInit {
 
     this.tasks = JSON.parse(storedTask);
     console.log(this.tasks);
+  }
+
+  protected delete(task: Task) {
+    this.tasks = this.tasks.filter(t => !(t.taskName === task.taskName && t.taskDescription === task.taskDescription));
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
+  }
+
+  protected toggleIsEditPressed(task: Task) {
+    console.log(task);
+    this.editIsPressed = !this.editIsPressed;
+  }
+
+  protected toggleCompleted(task: Task) {
+    this.tasks.map(t => {
+      if(t.taskName === task.taskName && t.taskDescription === task.taskDescription) {
+        t.completed = !t.completed;
+      }
+    });
+
+    localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
   }
 }

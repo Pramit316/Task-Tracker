@@ -30,7 +30,9 @@ body {
 
 .task-body {
   width: 100%;
+  max-width: 1100px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
 }
 
@@ -39,6 +41,9 @@ body {
   border: none;
   border-radius: 10px;
   background: #2563eb;
+  width: fit-content;
+  min-width: 180px;
+  margin: 0 auto 30px auto;
   color: white;
   font-size: 15px;
   font-weight: 600;
@@ -51,6 +56,8 @@ body {
   background: #1d4ed8;
   transform: translateY(-1px);
 }
+
+
 
 .task-overlay {
   position: fixed;
@@ -154,4 +161,120 @@ body {
   margin-top: -4px;
   font-size: 12px;
   color: #dc2626;
+}
+
+.task-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.task-card {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  min-height: 150px;
+  padding: 18px 18px 18px 50px;
+  border: 1px solid #f3d18b;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8, #fff7e8);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+}
+
+.task-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.task-card:hover .task-actions {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.task-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.task-actions button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.task-check {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.task-check input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkmark {
+  width: 22px;
+  height: 22px;
+  display: block;
+  border: 2px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.task-check input:checked + .checkmark {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.task-check input:checked + .checkmark::after {
+  content: "✓";
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.task-card h2 {
+  margin: 0 0 10px 0;
+  padding-right: 55px;
+  font-size: 1.1rem;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.task-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.6;
+  word-break: break-word;
 }
