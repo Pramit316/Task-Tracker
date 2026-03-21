@@ -2,13 +2,25 @@
   <h1>Task Tracker</h1>
 
   <div class="task-body">
-    <button (click) = "toggleTask()">Insert a new task</button>
+    <button class="open-task-btn" (click)="toggleTask()">Insert a new task</button>
 
     @if (isPressed) {
       <div class="task-overlay">
-        <form class="input-body">
+        <form class="input-body" [formGroup]="taskFormGroup" (ngSubmit)="onSubmit()">
           <h2>Enter a new task</h2>
 
+          <div class="fields">
+            <label for="taskName">Task</label>
+            <input id="taskName" type="text" formControlName="taskName" />
+
+            <label for="taskDescription">Description</label>
+            <input id="taskDescription" type="text" formControlName="taskDescription" />
+
+            <div class="form-actions">
+              <button class="submit-btn" type="submit">Submit</button>
+              <button class="cancel-btn" type="button" (click)="taskFormGroup.reset(); toggleTask()">Cancel</button>
+            </div>
+          </div>
         </form>
       </div>
     }

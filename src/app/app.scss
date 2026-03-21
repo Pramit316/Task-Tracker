@@ -1,32 +1,151 @@
-html, body {
+html,
+body {
   min-height: 100vh;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.view {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.view h1 {
+  margin: 0 0 30px 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1f2d3d;
+  letter-spacing: 0.5px;
 }
 
 .task-body {
+  width: 100%;
   display: flex;
+  justify-content: center;
+}
+
+.open-task-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+}
+
+.open-task-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
 }
 
 .task-overlay {
-  position: absolute;
-  top:0;
-  left: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  height: 100%;
-
+  min-height: 100vh;
+  padding: 20px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-
-  background: rgba(0, 0, 0, 0.26);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .input-body {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
   display: flex;
-  border: 1px solid black;
-  height: 200px;
-  width: 300px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-body h2 {
+  margin: 0;
   text-align: center;
+  font-size: 1.4rem;
+  color: #1f2937;
+}
+
+.fields {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fields label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.fields input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fields input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.submit-btn {
+  background: #10b981;
+  color: white;
+}
+
+.submit-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.cancel-btn:hover {
+  background: #d1d5db;
+  transform: translateY(-1px);
 }
