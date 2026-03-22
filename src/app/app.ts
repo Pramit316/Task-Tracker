@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 
 type Task = {
+  id: number;
   taskName: string;
   taskDescription: string;
   completed: boolean;
@@ -24,8 +25,9 @@ export class App implements OnInit {
   protected readonly title = signal('task-tracker');
 
   isPressed = false;
-  editIsPressed = false;
   tasks: Task[] = [];
+  editingTask: Task | null = null;
+
   private readonly storageKey = 'tasks';
 
   ngOnInit() {
@@ -33,6 +35,7 @@ export class App implements OnInit {
   }
 
   taskFormGroup = new FormGroup({
+    id: new FormControl(Date.now()),
     taskName: new FormControl('', { validators: Validators.required, nonNullable: true }),
     taskDescription: new FormControl('', { validators: Validators.required, nonNullable: true }),
   });
@@ -43,18 +46,27 @@ export class App implements OnInit {
   }
 
   protected onSubmit() {
-    const newTask: Task = {
-      taskName: this.taskFormGroup.getRawValue().taskName,
-      taskDescription: this.taskFormGroup.getRawValue().taskDescription,
-      completed: false,
-    };
+   if(this.taskFormGroup.invalid) return;
 
-    this.tasks.push(newTask);
-    localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
+   const formValue = this.taskFormGroup.value;
 
-    this.taskFormGroup.reset();
+   if(this.editingTask) {
+     this.editingTask.taskName = <string>formValue.taskName;
+     this.editingTask.taskDescription = <string>formValue.taskDescription;
+   } else {
+     this.tasks.push({
+       id: Date.now(),
+       taskName: formValue.taskName!,
+       taskDescription: formValue.taskDescription!,
+       completed: false,
+     })
+   }
 
-    this.isPressed = false;
+   localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
+
+   this.taskFormGroup.reset();
+   this.editingTask = null;
+   this.isPressed = false;
   }
 
   public load() {
@@ -75,9 +87,14 @@ export class App implements OnInit {
     localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
   }
 
-  protected toggleIsEditPressed(task: Task) {
-    console.log(task);
-    this.editIsPressed = !this.editIsPressed;
+  protected editTask(task: Task) {
+    this.editingTask = task;
+    this.isPressed = true;
+    this.taskFormGroup.patchValue({
+      id: task.id,
+      taskName: task.taskName,
+      taskDescription: task.taskDescription
+    });
   }
 
   protected toggleCompleted(task: Task) {
@@ -89,4 +106,5 @@ export class App implements OnInit {
 
     localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
   }
+
 }
