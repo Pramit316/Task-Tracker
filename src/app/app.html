@@ -1,5 +1,5 @@
 <div class="view">
-  <h1>Task Tracker</h1>
+  <h1>TaskService Tracker</h1>
 
   <div class="task-body">
     <button class="open-task-btn" (click)="toggleTask()">Insert a new task</button>
@@ -30,7 +30,7 @@
           <h2>Enter a new task</h2>
 
           <div class="fields">
-            <label for="taskName">Task</label>
+            <label for="taskName">TaskService</label>
             <input id="taskName" type="text" formControlName="taskName" />
             @if(taskFormGroup.get('taskName')?.invalid && taskFormGroup.get('taskName')?.touched){
               <small class="error-text">You must enter the name!</small>

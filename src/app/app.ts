@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
 import {
   FormControl,
   FormGroup,
@@ -7,13 +8,8 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-
-type Task = {
-  id: number;
-  taskName: string;
-  taskDescription: string;
-  completed: boolean;
-}
+import { TaskService } from './services/taskService';
+import { Task } from './models/task.model';
 
 @Component({
   selector: 'app-root',
@@ -22,16 +18,19 @@ type Task = {
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
-  protected readonly title = signal('task-tracker');
+  constructor(private taskService: TaskService) {}
 
-  isPressed = false;
-  tasks: Task[] = [];
-  editingTask: Task | null = null;
+  protected readonly title = signal('task-tracker');
 
   private readonly storageKey = 'tasks';
 
+  editingTask: Task | null = null;
+  tasks: Task[] = [];
+
+  isPressed = false;
+
   ngOnInit() {
-    this.load();
+    this.tasks = [...this.taskService.load(this.storageKey)];
   }
 
   taskFormGroup = new FormGroup({
@@ -39,62 +38,48 @@ export class App implements OnInit {
     taskName: new FormControl('', { validators: Validators.required, nonNullable: true }),
     taskDescription: new FormControl('', { validators: Validators.required, nonNullable: true }),
   });
-  private oldTask: any;
 
-  protected toggleTask() {
+  public toggleTask() {
     this.isPressed = !this.isPressed;
   }
 
-  protected onSubmit() {
-   if(this.taskFormGroup.invalid) return;
-
-   const formValue = this.taskFormGroup.value;
-
-   if(this.editingTask) {
-     this.editingTask.taskName = <string>formValue.taskName;
-     this.editingTask.taskDescription = <string>formValue.taskDescription;
-   } else {
-     this.tasks.push({
-       id: Date.now(),
-       taskName: formValue.taskName!,
-       taskDescription: formValue.taskDescription!,
-       completed: false,
-     })
-   }
-
-   localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
-
-   this.taskFormGroup.reset();
-   this.editingTask = null;
-   this.isPressed = false;
-  }
-
-  public load() {
-    const storedTask = localStorage.getItem(this.storageKey);
-
-    if (!storedTask) {
-      this.tasks = [];
-      return;
-    }
-
-    this.tasks = JSON.parse(storedTask);
-    console.log(this.tasks);
-  }
-
-  protected delete(task: Task) {
-    this.tasks = this.tasks.filter(t => !(t.taskName === task.taskName && t.taskDescription === task.taskDescription));
-
-    localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
-  }
-
-  protected editTask(task: Task) {
+  public editTask(task: Task) {
     this.editingTask = task;
     this.isPressed = true;
     this.taskFormGroup.patchValue({
       id: task.id,
       taskName: task.taskName,
-      taskDescription: task.taskDescription
+      taskDescription: task.taskDescription,
     });
+  }
+
+  protected onSubmit() {
+    if (this.taskFormGroup.invalid) return;
+
+    const formValue = this.taskFormGroup.value;
+
+    if (this.editingTask) {
+      this.editingTask.taskName = <string>formValue.taskName;
+      this.editingTask.taskDescription = <string>formValue.taskDescription;
+    } else {
+      this.tasks.push({
+        id: Date.now(),
+        taskName: formValue.taskName!,
+        taskDescription: formValue.taskDescription!,
+        completed: false,
+      });
+    }
+
+    this.taskService.save(this.tasks, this.storageKey);
+
+    this.taskFormGroup.reset();
+    this.editingTask = null;
+    this.isPressed = false;
+  }
+
+  protected delete(task: Task) {
+    this.tasks = this.taskService.delete(this.tasks, task);
+    this.taskService.save(this.tasks, this.storageKey);
   }
 
   protected toggleCompleted(task: Task) {
